@@ -1,0 +1,105 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>S3 Photo Viewer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Simple S3 Gallery</p>
+          <h1>Photo Download and View</h1>
+          <p class="subtitle">
+            Browse images from your S3 bucket, open them instantly, or download originals.
+          </p>
+        </div>
+        <div class="status" id="status">Idle</div>
+      </header>
+
+      <section class="controls">
+        <div class="field">
+          <label for="prefix">Prefix / Folder</label>
+          <input id="prefix" type="text" placeholder="e.g. haldi pic/" />
+        </div>
+        <div class="field">
+          <label for="search">Search</label>
+          <input id="search" type="text" placeholder="Search by filename" />
+        </div>
+        <div class="controls-actions">
+          <button id="loadBtn" class="primary">Load Photos</button>
+          <button id="slideshowBtn" class="secondary" type="button">Start Slideshow</button>
+        </div>
+      </section>
+
+      <section class="folders">
+        <div class="folders-header">
+          <span>Folders from S3</span>
+          <button id="refreshFolders" class="ghost" type="button">Refresh</button>
+        </div>
+        <div id="folderList" class="folder-list"></div>
+        <div id="folderEmpty" class="folder-empty hidden">No folders found.</div>
+      </section>
+
+      <section class="meta">
+        <div>Bucket: <span id="bucketName">—</span></div>
+        <div>Prefix: <span id="activePrefix">—</span></div>
+        <div>Showing: <span id="photoCount">0</span></div>
+      </section>
+
+      <section id="grid" class="grid"></section>
+
+      <section class="load-more">
+        <button id="loadMoreBtn" class="ghost hidden" type="button">Load more</button>
+        <div id="loadHint" class="load-hint hidden">
+          Showing first 60. Click Load more to fetch the next page.
+        </div>
+      </section>
+
+      <div id="emptyState" class="empty hidden">
+        No photos found. Try a different prefix or upload images to the bucket.
+      </div>
+    </div>
+
+    <div id="slideshow" class="slideshow hidden">
+      <div class="slideshow-backdrop" id="slideBackdrop"></div>
+      <div class="slideshow-panel">
+        <button id="closeSlide" class="slide-close" type="button">Close</button>
+        <div class="slide-image-wrap">
+          <img id="slideImage" alt="Preview" />
+        </div>
+        <div class="slide-footer">
+          <div>
+            <div id="slideTitle" class="slide-title">—</div>
+            <div id="slideCounter" class="slide-counter">0 / 0</div>
+          </div>
+          <div class="slide-actions">
+            <button id="prevSlide" class="ghost" type="button">Prev</button>
+            <button id="playSlide" class="ghost" type="button">Play</button>
+            <button id="nextSlide" class="ghost" type="button">Next</button>
+            <label class="slide-speed" for="slideSpeed">
+              Speed
+              <select id="slideSpeed">
+                <option value="2000">Fast</option>
+                <option value="3000" selected>Normal</option>
+                <option value="5000">Slow</option>
+              </select>
+            </label>
+            <button id="fullscreenSlide" class="ghost" type="button">Fullscreen</button>
+            <a id="downloadSlide" class="primary-link" href="#" download>Download</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
